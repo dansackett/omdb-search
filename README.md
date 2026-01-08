@@ -1,46 +1,63 @@
-# Getting Started with Create React App
+# OMDB Search
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is an example React application that uses the OMDB API to search for
+movies by title.
 
-## Available Scripts
+## Technology Used
 
-In the project directory, you can run:
+- Typescript
+- create-react-app
+- React
+- React-Router
+- Redux
+- Tailwindcss
+- Axios
 
-### `npm start`
+## Running the application
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+This is a standard `create-react-app` project so you may install the
+dependencies and then use `npm run start` to start the development server.
+Tests are configured and can be run with `npm run test`.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
 
-### `npm test`
+## Concepts Practiced
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Building a robust API client:** The goal was to develop an API client
+  wrapper around the OMDB API. I didn't want to expose Axios requests in
+  components so I built a specific module for the client. I also didn't want to
+  instantiate multiple instances of the client so I used a Singleton pattern so
+  there is only one instance of the object that can be used in the lifetime of
+  the session. The client object exposes a `search` and `get` method for the
+  respecive API calls we are allowed to make.
+- **Domain driven design:** I structured the repository to be based on the
+  specific domains this application caters to: search and display. This means
+  that all of the code related to search is contained in one module with
+  another module for display. There is a shared module to keep things DRY. The
+  structure for directory and file names remains the same across the modules
+  for discoverability and consistency.
+- **Lerveraging Cache:** While Redux is not a scalable cache solution, it works
+  well to manage a key-value store for API results and search state. It allows
+  us to cache selected movies based on their `imdbId` and search state based on
+  the search parameters used. This enables us to save requests since the OMDB
+  API only allows 1000 requests a day. It also helps load specific views such
+  as pagination since previous pages are cached so no additional API requests
+  need to be made to go back.
+- **Extracting logic from components:** I tried to keep the components
+  themselves rather simple. The goal was to extract complex logic into separate
+  hooks which we could import and call as needed. This allows the component to
+  remain mostly a view layer with minimal logic involved. The logic is isolated
+  making it easier to manage.
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Design Decisions
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- The biggest design decision for me had to do with whether we debounce search
+  and show results while typing or if we use a submit button to show results.
+  Because the OMDB API only allows 1000 requests a day, I was afraid that
+  search while a user types could quickly escalate the count. In a real world
+  scenario, this type of API limit would be best suited with the mentality
+  "only make a request when the user is ready to see their results".
+- This application is merely a wrapper around the OMDB API with no added
+  functionalty for watchlists, star ratings, etc. I decided to keep it based
+  only on this specific API and the calls available so we didn't introduce
+  other layers such as a database.

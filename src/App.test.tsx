@@ -1,9 +1,11 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
+import { renderWithProviders } from './test-utils';
+
 import App from './App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
+test('renders search landing page', () => {
+  renderWithProviders(<App />);
+  const linkElement = screen.getByText(/OMDB Search/i);
   expect(linkElement).toBeInTheDocument();
 });
