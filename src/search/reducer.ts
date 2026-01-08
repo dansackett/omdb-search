@@ -27,12 +27,14 @@ export const searchSlice = createSlice({
   reducers: {
     setSearchQuery: (state, action: PayloadAction<string>) => {
       state.searchQuery = action.payload;
+      state.page = 1;
     },
     setPage: (state, action: PayloadAction<number>) => {
       state.page = action.payload;
     },
     setYear: (state, action: PayloadAction<string>) => {
       state.year = action.payload;
+      state.page = 1;
     },
     setResultType: (state, action: PayloadAction<ResultType | undefined>) => {
       state.resultType = action.payload;

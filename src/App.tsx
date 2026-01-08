@@ -57,14 +57,14 @@ function App({ cachedSearchResults, page, query, onPageChange }: PropsFromRedux)
   };
 
   useEffect(() => {
-    if (hasPageChanged) {
+    if (hasPageChanged && query.length > 1) {
       search();
     }
   });
 
   return (
     <div className="bg-white dark:bg-gray-900">
-      <div className="container px-6 py-10 mx-auto">
+      <div className="container px-6 py-16 mx-auto">
         <h1 className="text-2xl font-semibold text-center text-gray-800 capitalize lg:text-3xl dark:text-white">
           OMDB Search
         </h1>

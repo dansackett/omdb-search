@@ -10,7 +10,6 @@ import {
   getSearchResultType,
   getSearchQuery,
   setYear,
-  setPage,
   setResultType,
   setSearchQuery,
 } from '../reducer';
@@ -30,7 +29,6 @@ const mapStateToProps = (state: RootState) => {
 const mapDispatchToProps = (dispatch: AppDispatch) => {
   return {
     onQueryChange: (query: string) => {
-      dispatch(setPage(1));
       dispatch(setSearchQuery(query));
     },
     onYearChange: (year: string) => {

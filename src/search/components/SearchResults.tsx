@@ -51,7 +51,7 @@ function SearchResults({
 
   return (
     <section>
-      <div className="container px-6 py-2 mx-auto">
+      <div className="container px-6 pt-2 pb-16 mx-auto">
         <SearchPagination
           totalResults={totalResults}
           currentPage={currentPage}
